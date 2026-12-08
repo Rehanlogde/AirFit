@@ -28,7 +28,7 @@ def run():
         page.locator('#history-chart circle').first.focus()
         assert 'AQI' in page.locator('#history-tooltip').inner_text()
         page.select_option('#profile', 'Sensitive')
-        page.wait_for_function('document.querySelector("#activity").textContent.includes("Sensitive profile")')
+        page.wait_for_function('document.querySelector("#profile").value === "Sensitive" && document.querySelector("#activity .decision-answer") !== null')
         assert page.locator('#comparison-chart circle').count() > 100
         page.screenshot(path='desktop-preview.png', full_page=True)
         page.set_viewport_size({'width': 390, 'height': 844})

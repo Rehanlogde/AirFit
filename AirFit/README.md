@@ -122,10 +122,10 @@ The health guidance supports reducing exposure/exertion as air quality worsens a
 ## Demo and API
 
 1. Start the server; history loads independently while â€œFetching AQI predictionâ€¦â€ and a spinner appear.
-2. Select 14/30/90 days. Hover or Tab to a chart point for date/AQI; inspect the five summary statistics.
+2. In Historical AQI, select 14/30/90 days. Hover, tap or Tab to a chart point for date/AQI; inspect the five summary statistics.
 3. Inspect prediction date, observation date, estimated range and separate high-pollution classifier.
 4. Switch General/Sensitive and explain why conservative upper-bound guidance may differ from the point category.
-5. Discuss test comparison and confusion matrix; five high days were missed in the bundled example.
+5. Open Model evidence to discuss the held-out accuracy, comparison chart and confusion matrix; five high days were missed in the bundled example.
 6. For a manual error demo, stop the server and temporarily rename `data/aqi_forecast.csv`, restart and reload: history and forecast show errors. Restore the filename and press Retry (and Retry history). Do not leave the data renamed.
 
 `GET /api/history/?days=14|30|90`; `GET /api/forecast/?profile=General|Sensitive`; `GET /api/prediction-log/` returns the newest 10 saved predictions. Unsupported parameters return 400; unavailable/malformed data returns JSON with status 503. Each browser request has a 20-second timeout and a retry control. Older overlapping responses cannot overwrite a newer selection. No inference result is shown before successful API completion.
@@ -158,6 +158,7 @@ This verifies loading, history independence, period changes, focus tooltips, bot
 ## Limitations
 
 Synthetic data only; no validated real-world forecasts, current measurements or individual health assessment. Features are simplified and assume complete daily summaries at the origin. Seasonal holdouts differ in class prevalence. The model is fitted per forecast request for transparent classroom behavior, not production throughput. Static local demo settings do not provide production hosting, authentication or a deployed service. Refresh generated data before each later demonstration.
+
 
 
 
